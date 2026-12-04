@@ -1,3 +1,11 @@
+# Stationery Inventory — Express and JSX
+
+Historical inventory management application using Express, server-rendered JSX views and sessions. Routes and handlers cover login, products, customers, suppliers, incoming and outgoing stock records.
+
+Inspect package scripts, database configuration and environment requirements before running in an isolated test environment. Use synthetic records. Review session configuration, password handling, authorization, CSRF protection and database queries before deployment. Preserve original project credits and do not assume sole authorship.
+
+## Previous documentation
+
 # Estoque_Papelaria
 
 Projeto do curso de engenharia de software para o desenvolvimento de um site utilizando HTML, CSS, JavaScript, NodeJS, conexão com banco de dados e com compartilhamento Git e GitHub.
