@@ -40,7 +40,16 @@ config()
 
 const app = express()
 
-app.use(session({ secret: 'SessionSecret: uhterere', resave: true, saveUninitialized: true }))
+const sessionSecret = process.env.SESSION_SECRET;
+if (!sessionSecret || sessionSecret.length < 32) {
+  throw new Error('SESSION_SECRET inválido ou ausente');
+}
+app.use(session({
+  secret: sessionSecret,
+  resave: false,
+  saveUninitialized: false,
+  cookie: { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production' }
+}));
 app.use(express.urlencoded({ extended: true }))
 // Debug
 /* app.use((req, res, next) => {
